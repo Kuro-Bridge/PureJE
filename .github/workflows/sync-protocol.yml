@@ -75,7 +75,7 @@ jobs:
 
       - name: Create Pull Request
         if: steps.check.outputs.needs_sync == 'true'
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           commit-message: "chore: 同步 @kuro-bridge/protocol@${{ steps.check.outputs.latest }} 金样本"
           branch: "sync/protocol-${{ steps.check.outputs.latest }}"
