@@ -1,4 +1,4 @@
-# PR 自动打标配置（actions/labeler v5，由 triage workflow 消费）。
+# PR 自动打标配置（actions/labeler，由 triage workflow 消费）。
 #
 # 仅覆盖「范围」与「文档 / 工具链」维度：类型标签由 issue 模板自带，
 # 优先级 / 破坏性 / 状态维度由维护者手动维护。glob 未命中时不出标签；
@@ -14,11 +14,15 @@
           - "core/src/main/**"
           - "/core/build.gradle.kts"
 
-"module: paper":
+"module: plugins":
   - changed-files:
       - any-glob-to-any-file:
-          - "paper/src/main/**"
-          - "/paper/build.gradle.kts"
+          - "plugins/**"
+
+"module: mods":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "mods/**"
 
 "module: fixtures":
   - changed-files:

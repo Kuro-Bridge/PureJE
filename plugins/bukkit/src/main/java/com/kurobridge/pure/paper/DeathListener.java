@@ -8,12 +8,12 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
 
 /**
- * 玩家死亡事件桥接（对齐主仓 DeathListener，ADR-038 universal 化）：PlayerDeathEvent →
+ * 玩家死亡事件桥接（对齐 Omni universal 语义）：PlayerDeathEvent →
  * getDeathMessage() String → 剥 legacy 颜色码 → 上报对端。
  *
  * <p>String 取值路径经 paper-api 全版本存留（1.12.2 → 1.21.4/26.x），不再走 Component
  * 序列化——旧版取值在 Paper 侧经 legacy 序列化，可能带 {@code §} 颜色码，
- * {@link #LEGACY_COLOR} 剥离后即为纯文本。主线程事件，逐频道 fan-out 由 PaperRelay 决定。
+ * {@link #LEGACY_COLOR} 剥离后即为纯文本。主线程事件，逐频道 fan-out 由 BridgeRelay 决定。
  */
 public final class DeathListener implements Listener {
 

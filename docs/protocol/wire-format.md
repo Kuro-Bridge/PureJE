@@ -1,6 +1,6 @@
 # 线上格式与版本兼容
 
-kurobridge-ws v0.4.1 的帧在线上是一条 WebSocket **文本帧**,内容为单个 JSON object:
+`kurobridge-ws` 协议的帧在线上是一条 WebSocket **文本帧**，内容为单个 JSON object：
 
 ```json
 {"header": {"type": "chat", "id": "…"}, "body": {}}
@@ -8,7 +8,7 @@ kurobridge-ws v0.4.1 的帧在线上是一条 WebSocket **文本帧**,内容为�
 
 - 请求/响应帧携带 `id`(canonical UUID);事件帧不携带。
 - 二进制帧直接丢弃(warn,不断连),见 `PureWsServer`([core-server.md](../modules/core-server.md))。
-- 代码即事实:本文描述均对应 `com.kurobridge.pure.core.protocol` 包;协议 SSOT 在姊妹仓 KuroProtocol(`src/meta.ts` / `src/frame.ts` / `src/messages/ws.ts`),本仓常量是人工同步副本(见文末)。
+- 代码即事实:本文描述均对应 `com.kurobridge.pure.core.protocol` 包;协议 SSOT 在姊妹仓 Protocol(`src/meta.ts` / `src/frame.ts` / `src/messages/ws.ts`),本仓常量是人工同步副本(见文末)。
 
 ## 两段式解析
 
@@ -52,12 +52,13 @@ kurobridge-ws v0.4.1 的帧在线上是一条 WebSocket **文本帧**,内容为�
 
 ## 协议版本与兼容策略
 
-常量集中于 `ProtocolVersions`:
+常量集中于 `ProtocolVersions`（当前值以 `ProtocolVersions.java` 与 `PIN.md` 为准）：
 
-| 常量 | 值 | 语义 |
-| :--- | :--- | :--- |
-| `PROTOCOL_VERSION` | `0.4.1` | hello 期协商用;对齐 `@kuro-bridge/protocol@0.4.1`(线协议与 0.4.0 一致) |
-| `WS_SUBPROTOCOL` | `kurobridge-ws.v1` | WS 子协议(大版本门禁):升级握手缺失/不符即 HTTP 400 拒绝,不进协议层(机制见 [core-server.md](../modules/core-server.md)) |
+| 常量 | 语义 |
+| :--- | :--- |
+| `PROTOCOL_VERSION` | hello 期协商用，对齐 npm `@kuro-bridge/protocol` |
+| `WS_SUBPROTOCOL` | `kurobridge-ws.v1` — WS 子协议（大版本门禁）：升级握手缺失/不符即 HTTP 400 拒绝，不进协议层（机制见 [core-server.md](../modules/core-server.md)） |
+| `SERVER_CAPABILITIES` | 本服务端声明支持的可选能力集合（与对端 `hello.capabilities` 做交集协商，当前含 `command_streaming`） |
 
 兼容判定 `VersionCompat.isCompatible(peer, server)`:两侧都解析出**主版本号**且相等即兼容,次/补丁位自由浮动;任一侧不满足 `主.次.补丁` 三元组格式即不兼容(主版本号超 int 上限按不兼容处理,防御性兜底)。
 
@@ -65,4 +66,4 @@ kurobridge-ws v0.4.1 的帧在线上是一条 WebSocket **文本帧**,内容为�
 
 ## SSOT 同步义务
 
-`ProtocolVersions` 是**人工同步的硬编码副本**,权威在 KuroProtocol 仓 `src/meta.ts`。协议 bump 时三件事同批落地:更新本副本 → 重新拉取金样本 → 更新 PIN 记录;机械流程见 [testing.md](../development/testing.md) 的"金样本刷新"。
+`ProtocolVersions` 是**人工同步的硬编码副本**，权威在 Protocol 仓 `src/meta.ts`。协议 bump 时三件事同批落地：更新本副本 → 重新拉取金样本 → 更新 `PIN.md` 记录；机械流程见 [testing.md](../development/testing.md) 的「金样本刷新」。

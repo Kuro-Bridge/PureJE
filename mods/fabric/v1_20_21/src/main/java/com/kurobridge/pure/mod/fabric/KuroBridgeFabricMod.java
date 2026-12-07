@@ -25,7 +25,7 @@ import net.minecraft.server.level.ServerPlayer;
 import org.slf4j.LoggerFactory;
 
 /**
- * KuroAdapter-Pure Fabric 入口（档位 1：1.20.1 ~ 1.21.11 Intermediary 通用包）。
+ * PureJE Fabric 入口（档位 1：1.20.1 ~ 1.21.11 Intermediary 通用包）。
  *
  * <p>零协议与业务重复实现：所有生命周期、配置引导、WS 服务端、频道绑定、管理员鉴权与 TPS 采样均委托给
  * {@link ModBridge} 与 {@code :core}。

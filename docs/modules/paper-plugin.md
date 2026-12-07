@@ -2,18 +2,19 @@
 
 `:plugins:bukkit` 是适配薄壳——零协议逻辑，只做 Bukkit 桥接（装配、事件、命令、调度）。主类 `com.kurobridge.pure.KuroBridgePurePlugin`；生命周期与业务中继统一复用 `:core` 的 `BridgeRuntime` 与 `BridgeRelay`（实现 `BusinessHooks`）。
 
-## 插件清单(经典 plugin.yml,ADR-038 对齐主仓 universal 基线)
+## 插件清单（经典 `plugin.yml`，universal 基线）
 
 ```yaml
 name: KuroBridgePure
-version: '1.0.0'
+version: '${version}'
 main: com.kurobridge.pure.KuroBridgePurePlugin
 api-version: '1.13'
+folia-supported: true
 load: STARTUP
 ```
 
-- 经典 plugin.yml 从 1.12.2 到 26.3 全版本可加载;paper-plugin.yml 是 1.19.4+ 专属格式,旧服不可见。api-version 是 1.13+ 的下限标记,1.12.2 忽略未知键。
-- 权限节点:`kurobridge.relay`(default true,聊天转发静音位,见下)、`kurobridge.reload`(default op,控制台恒可)。
+- 经典 `plugin.yml` 覆盖全版本加载；`paper-plugin.yml` 为高版本 Paper 专属格式，旧服不可见。`api-version` 是 1.13+ 的下限标记，1.12.2 忽略未知键。
+- 权限节点：`kurobridge.relay`（`default: true`，聊天转发静音位）、`kurobridge.reload`（`default: op`，控制台恒可）、`kurobridge.broadcast`（`default: op`）。
 - commands 块声明 `kurobridge` 命令(usage/description/permission),经典注册见 [paper-commands.md](paper-commands.md)。
 
 ## onEnable 装配顺序
@@ -64,4 +65,4 @@ fail-fast 贯穿全程:**非法配置、空 token、端口绑定失败一律 SEV
 ## 其余适配件
 
 - `PluginKbLogger`:`KbLogger` → 插件 JUL logger 适配(`:core` 日志经插件前缀落 Paper 控制台)。
-- `PlainText`:Component → 纯文本的跨 Adventure 版本兼容链——现代 `PlainTextComponentSerializer`(4.15+,Paper 1.20.6+ 捆绑)失败则回退旧 `PlainComponentSerializer`(`LegacyPlain` 隔离持有者,覆盖 1.19 ~ 1.21.x 的 adventure 4.x);隔离 holder + 首用解析缓存,任一版本缺失只烧掉自己的 holder(主仓 26.3 序列化器被删事故的防御,ADR-038)。
+- `PlainText`:Component → 纯文本的跨 Adventure 版本兼容链——现代 `PlainTextComponentSerializer`(4.15+,Paper 1.20.6+ 捆绑)失败则回退旧 `PlainComponentSerializer`(`LegacyPlain` 隔离持有者,覆盖 1.19 ~ 1.21.x 的 adventure 4.x);隔离 holder + 首用解析缓存,任一版本缺失只烧掉自己的 holder。

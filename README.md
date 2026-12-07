@@ -8,14 +8,14 @@
 </p>
 </div>
 
-**KuroBridge PureJE**（`kuroadapter-pure`）是 KuroBridge 的 Java 版纯净服务端实现，零 Node.js、零子进程、零 IPC，以纯 Java 实现 `kurobridge-ws` 服务端并与 [KuroProtocol](https://github.com/Kuro-Bridge/Protocol) 金样本逐帧对齐
+**PureJE**（`kuroadapter-pure`）是 KuroBridge 的 Java 版纯净服务端实现，零 Node.js、零子进程、零 IPC，以纯 Java 实现 `kurobridge-ws` 服务端并与 [Protocol](https://github.com/Kuro-Bridge/Protocol) 金样本逐帧对齐。
 
 ## 模块
 
 | 模块 | 覆盖平台 | 说明 |
 | :--- | :--- | :--- |
 | **`:core`** | 平台无关 | `kurobridge-ws` 服务端、帧编解码、会话状态机与金样本一致性门禁 |
-| **`:plugins`** | **Paper / Spigot / BungeeCord / Velocity** | 聚合打包为单包 `plugins/build/libs/kuroadapter-pure-plugins-1.0.0.jar` |
+| **`:plugins`** | **Paper / Spigot / BungeeCord / Velocity** | 聚合打包为单包 `plugins/build/libs/kuroadapter-pure-plugins-*.jar` |
 | **`mods/`** | **Fabric / NeoForge** | 独立 Composite Build，通过 `includeBuild("..")` 消费 `:core` |
 
 ---
@@ -50,7 +50,7 @@ mise run mods:build   # 独立构建 mods/（Fabric / NeoForge）
 
 ## English
 
-**KuroBridge PureJE** (`kuroadapter-pure`) is the pure-Java implementation of the `kurobridge-ws` server for Minecraft Java Edition — no Node.js, no subprocess, and no IPC. Wire compatibility with [KuroProtocol](https://github.com/Kuro-Bridge/Protocol) is enforced against its golden fixtures in `:core` conformance tests.
+**PureJE** (`kuroadapter-pure`) is the pure-Java implementation of the `kurobridge-ws` server for Minecraft Java Edition — no Node.js, no subprocess, and no IPC. Wire compatibility with [Protocol](https://github.com/Kuro-Bridge/Protocol) is enforced against its golden fixtures in `:core` conformance tests.
 
 - **Targets**: Unified plugin fat JAR (`Paper` / `Spigot` / `BungeeCord` / `Velocity`) via `:plugins:shadowJar`, plus standalone `mods/` (`Fabric` / `NeoForge`).
 - **Build & Test**: `mise run build && mise run jar` (JDK 25, Java 8 bytecode).

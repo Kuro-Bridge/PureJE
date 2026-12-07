@@ -29,7 +29,7 @@
 
 ## 有意取舍（设计决策，勿当缺陷修）
 
-- **空 token 拒绝启动监听**：对主仓“WARN 不阻断”的有意安全偏差（fail-fast 门禁，见 [core-config.md](../modules/core-config.md)）。
+- **空 token 拒绝启动监听**：对 Omni「WARN 不阻断」的有意安全偏差（fail-fast 门禁，见 [core-config.md](../modules/core-config.md)）。
 - **端口绑定失败不回退动态端口**：回退会静默破坏对端静态 url，SEVERE 指路改 `ws.port` 后重启。
 - **reload 不重建配置文件**：运行期文件缺失直接报错保留旧配置，生成仅发生在启用期。
 - **用户聊天内容不转换颜色码**：`display.translateColorCodes` 仅转换配置模板与前缀中的 `&` / `&#RRGGBB` 颜色码，不对平台用户发送的 `content` 转色，防止格式注入。

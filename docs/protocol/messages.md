@@ -1,6 +1,6 @@
 # 帧目录
 
-kurobridge-ws v0.4.1 全部消息体(13 个 record,位于 `com.kurobridge.pure.core.protocol.message`),及收发两向的帧型校验。骨架规则见 [wire-format.md](wire-format.md),收帧分发行为见 [session.md](session.md)。
+`kurobridge-ws` 协议全部消息体（位于 `com.kurobridge.pure.core.protocol.message`），及收发两向的帧型校验。骨架规则见 [wire-format.md](wire-format.md)，收帧分发行为见 [session.md](session.md)。
 
 ## 方向与形态约定
 
@@ -50,7 +50,7 @@ kurobridge-ws v0.4.1 全部消息体(13 个 record,位于 `com.kurobridge.pure.c
 易错点:
 
 - **`death` 的玩家字段名是 `player` 而非 `playerName`**(历史原因,对齐 zod SSOT)。
-- `status` 无 channel:服务端事件驱动推送(进退服时附带),无周期上报;`query status` 返回最近一帧缓存,事件稀疏场景可滞后(接受语义,见 [limits.md](../architecture/limits.md))。
+- `status` 无 channel：由进退服事件附带推送及 `BridgeRuntime` 按 `status.intervalSeconds` 周期上报（`0` 为关闭周期上报）；`query status` 在 `status.liveQuery = true` 时优先实时采集，否则回退最近一帧缓存（无快照时回 `no status yet`，见 [limits.md](../architecture/limits.md)）。
 - `tps` 序列化:数学上整数的 double 落为整数(对齐 TS `JSON.stringify`),见 [wire-format.md](wire-format.md)。
 
 ## 未知帧回执

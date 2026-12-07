@@ -1,0 +1,94 @@
+name: Sync Protocol Fixtures
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [protocol-published]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-protocol:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Java 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Check npm protocol version vs PIN.md
+        id: check
+        run: |
+          CURRENT_VERSION=$(sed -n 's/^| *协议版本 *| *\([0-9][0-9.]*\) *|.*/\1/p' core/src/test/resources/fixtures/PIN.md | head -n 1)
+          LATEST_VERSION=$(npm view @kuro-bridge/protocol version)
+          echo "current=${CURRENT_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "latest=${LATEST_VERSION}" >> "$GITHUB_OUTPUT"
+          if [ -n "$LATEST_VERSION" ] && [ "$LATEST_VERSION" != "$CURRENT_VERSION" ]; then
+            echo "needs_sync=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "needs_sync=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Refresh fixtures and update PIN.md
+        if: steps.check.outputs.needs_sync == 'true'
+        run: |
+          LATEST="${{ steps.check.outputs.latest }}"
+          ./gradlew :core:refreshFixtures -PprotocolVersion="${LATEST}" --console=plain
+          TARBALL_URL=$(npm view "@kuro-bridge/protocol@${LATEST}" dist.tarball)
+          INTEGRITY=$(npm view "@kuro-bridge/protocol@${LATEST}" dist.integrity)
+          MINOR_DIR="v${LATEST%.*}"
+          export LATEST TARBALL_URL INTEGRITY MINOR_DIR
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+
+          pin = Path("core/src/test/resources/fixtures/PIN.md")
+          text = pin.read_text(encoding="utf-8")
+          latest = os.environ["LATEST"]
+          tarball = os.environ["TARBALL_URL"]
+          integrity = os.environ["INTEGRITY"]
+          minor_dir = os.environ["MINOR_DIR"]
+
+          replacements = [
+              (r"(?m)^\| 来源 \|.*$", f"| 来源 | npm 包 `@kuro-bridge/protocol@{latest}`（金样本随主包分发） |"),
+              (r"(?m)^\| 上游 tag \|.*$", f"| 上游 tag | `v{latest}` |"),
+              (r"(?m)^\| tarball URL \|.*$", f"| tarball URL | `{tarball}` |"),
+              (r"(?m)^\| dist\.integrity \|.*$", f"| dist.integrity | `{integrity}` |"),
+              (r"(?m)^\| 协议版本 \|.*$", f"| 协议版本 | {latest} |"),
+              (r"(?m)^\| 目录 \|.*$", f"| 目录 | `fixtures/{minor_dir}/`（`handshake` / `frames` / `tolerance` + `SHA256SUMS`） |"),
+          ]
+          for pattern, replacement in replacements:
+              text = re.sub(pattern, replacement, text)
+          pin.write_text(text, encoding="utf-8")
+          PY
+
+      - name: Create Pull Request
+        if: steps.check.outputs.needs_sync == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "chore: 同步 @kuro-bridge/protocol@${{ steps.check.outputs.latest }} 金样本"
+          branch: "sync/protocol-${{ steps.check.outputs.latest }}"
+          delete-branch: true
+          title: "chore: 同步协议金样本至 @kuro-bridge/protocol@${{ steps.check.outputs.latest }}"
+          body: |
+            检测到 npm 包 `@kuro-bridge/protocol` 已发布新版本 `${{ steps.check.outputs.latest }}`（仓内当前 pin 为 `${{ steps.check.outputs.current }}`）。
+
+            本 PR 已自动执行 `./gradlew :core:refreshFixtures` 同步最新金样本并更新 `core/src/test/resources/fixtures/PIN.md`。
+
+            合并前请人工核对 Java 侧协议实现：
+            - 更新 `core/src/main/java/com/kurobridge/pure/core/protocol/ProtocolVersions.java` 中的 `PROTOCOL_VERSION` 及能力常量；
+            - 核对 `InboundFrames`、`OutboundFrames`、`PeerSession` 与消息体定义是否需要随新协议版本调整；
+            - 确认 `./gradlew build`（含 `FixtureConformanceTest`）全绿后再合并。
+          labels: |
+            module: fixtures

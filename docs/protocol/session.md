@@ -1,6 +1,6 @@
 # 会话与握手
 
-单个对端连接的生命周期由 `PeerSession` 状态机管理(每连接一个实例),行为对齐主仓 `bridge/core/src/server.ts`。本文描述状态机、握手流程、超时与各类收帧的处理口径;线程归属见 [threading.md](../architecture/threading.md)。
+单个对端连接的生命周期由 `PeerSession` 状态机管理(每连接一个实例),行为对齐 Omni `bridge/core/src/server.ts`。本文描述状态机、握手流程、超时与各类收帧的处理口径;线程归属见 [threading.md](../architecture/threading.md)。
 
 ## 状态机与关闭码
 

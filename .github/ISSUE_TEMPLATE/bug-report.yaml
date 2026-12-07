@@ -1,7 +1,7 @@
 # Bug 报告模板：类型标签 bug 自带，范围留给正文描述，模块由维护者补挂。
 
 name: Bug 报告
-description: 报告 KuroBridge 纯净线（kuroadapter-pure）的问题
+description: 报告 PureJE（kuroadapter-pure）的问题
 title: "Bug: "
 labels:
   - bug
@@ -12,7 +12,8 @@ body:
       description: 问题落在哪个模块；涉及多个时在补充信息里说明。
       options:
         - 协议层核心（:core）
-        - Paper 适配层（:paper）
+        - 插件端适配层（:plugins）
+        - 模组端适配层（mods/）
         - 配置与指令
         - 金样本契约
         - 构建与工具链
@@ -51,10 +52,10 @@ body:
       description: 请填写运行环境的版本信息。
       value: |
         - 操作系统: <!-- 例如 Windows 11 / Ubuntu 24.04 -->
-        - Paper 版本: <!-- 例如 1.21.4 -->
-        - kuroadapter-pure 版本: <!-- 例如 1.0.0 -->
-        - Java 版本: <!-- 例如 25 -->
-        - 对端与协议版本: <!-- 例如 koishi-plugin-kurobridge 0.2.0 / kurobridge-ws 0.4.0 -->
+        - 服务端平台与版本: <!-- 例如 Paper / Velocity / Fabric / NeoForge 及对应 MC 版本 -->
+        - PureJE 版本: <!-- 填写实际安装的插件/模组 JAR 版本 -->
+        - Java 版本: <!-- 例如 21 / 25 -->
+        - 对端与协议版本: <!-- 例如 Adapter-Koishi 与 kurobridge-ws 版本 -->
     validations:
       required: true
   - type: textarea

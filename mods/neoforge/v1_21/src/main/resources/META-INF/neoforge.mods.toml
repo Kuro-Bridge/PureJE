@@ -5,7 +5,7 @@ license = "MIT"
 [[mods]]
 modId = "kurobridge_pure"
 version = "${version}"
-displayName = "KuroAdapter-Pure"
+displayName = "PureJE"
 authors = "KuroBridge"
 description = '''Pure Java KuroBridge WebSocket bridge for Minecraft (NeoForge 1.21.1 ~ 1.21.11 Universal).'''
 

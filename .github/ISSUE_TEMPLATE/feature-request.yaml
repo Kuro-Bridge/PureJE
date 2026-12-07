@@ -1,7 +1,7 @@
 # 功能请求模板：类型标签 feature 自带；改进与性能类由维护者调整标签。
 
 name: 功能请求
-description: 为 KuroBridge 纯净线提议新功能或改进
+description: 为 PureJE 提议新功能或改进
 title: "Feature: "
 labels:
   - feature

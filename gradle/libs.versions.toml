@@ -1,5 +1,5 @@
-# 依赖版本单一权威(基线 §2.2/§5:引入 catalog 仅去重,版本值一律不变)
-# 消 Java-WebSocket 在 :core implementation 与 :paper compileOnly 的双处手写 pin
+# 依赖版本单一权威（版本目录去重）
+# 消 Java-WebSocket 在 :core implementation 与 :plugins:bukkit compileOnly 的双处手写 pin
 [versions]
 bungeecordApi = "1.20-R0.2"
 jacksonDatabind = "2.22.2"

@@ -8,12 +8,12 @@ import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
 /**
- * 命令执行机制（主仓 NodeRequestHandler.onExecuteCommand 的主仓→纯 Java 移植）：收集型
+ * 命令执行机制（对齐 Omni 语义的纯 Java 实现）：收集型
  * sender 承接 Bukkit 命令路径的回显；vanilla 命令（Paper 的 VanillaCommandWrapper 只认内部
  * Craft* sender）抛 listener 拒绝异常时回退真实 console sender，输出经 log4j appender 收集。
  *
  * <p>线程契约：仅在 Bukkit 主线程调用（onCommand 经 BukkitBusinessScheduler 派发后已在内）。
- * 执行完命令才组结果（主线程同步完成 = 对端拿到的是真实执行结果，对齐主仓 v0.3.0 语义）。
+ * 执行完命令才组结果（主线程同步完成 = 对端拿到的是真实执行结果）。
  * 命令无前导斜杠是**对端约定**（peer-guide §5.1），本层不校验不剥除。
  */
 public final class PaperCommandDispatcher {
@@ -36,9 +36,8 @@ public final class PaperCommandDispatcher {
                 if (!isVanillaListenerRejection(commandRejected)) {
                     throw commandRejected;
                 }
-                // Paper 的 VanillaCommandWrapper 拒绝自定义 sender（仅认内部 Craft* 类型，
-                // DEBT1-NOTES D1-04；26.x 起连 tps/list 等 Paper 命令也走 Brigadier 统一
-                // 拒绝，且异常不再是 bukkit CommandException——主仓 2026-10-25 cleanroom 实证）：
+                // Paper 的 VanillaCommandWrapper 拒绝自定义 sender（仅认内部 Craft* 类型；
+                // Paper 26.x 起连 tps/list 等 Paper 命令也走 Brigadier 统一拒绝，且异常类型会变化）：
                 // vanilla 命令回退真实 console sender 执行，输出经 log4j 控制台流由
                 // capture 收集
                 Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command);
@@ -59,8 +58,8 @@ public final class PaperCommandDispatcher {
 
     /**
      * 是否为 VanillaCommandWrapper.getListener 拒绝自定义 sender（回退 console 的信号）。
-     * 判据只认消息不认异常类型——Paper 26.x 换了包裹异常类型且不再是 bukkit
-     * CommandException（主仓 2026-10-25 cleanroom 实证），消息文案是该拒绝点的稳定特征。
+     * 判据只认消息不认异常类型——Paper 26.x 换了包裹异常类型且不再是 bukkit CommandException，
+     * 消息文案是该拒绝点的稳定特征。
      */
     private static boolean isVanillaListenerRejection(Throwable exception) {
         Throwable cause = exception;

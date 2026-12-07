@@ -1,6 +1,6 @@
 # 各平台事件支持矩阵与降级说明
 
-本文档说明 KuroBridge Pure 在不同服务端、模组端与代理端平台（Paper / Spigot / Folia / Fabric / NeoForge / Velocity / BungeeCord）下对 `kurobridge-ws` 全部出站事件的支持情况、多服标识注入规则与跨版本降级策略。
+本文档说明 PureJE 在不同服务端、模组端与代理端平台（Paper / Spigot / Folia / Fabric / NeoForge / Velocity / BungeeCord）下对 `kurobridge-ws` 全部出站事件的支持情况、多服标识注入规则与跨版本降级策略。
 
 ## 平台事件支持矩阵
 

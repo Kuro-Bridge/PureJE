@@ -44,7 +44,7 @@ public final class ConfigBootstrap {
 
     /** JSONC 模板（逐行；token/server/ws 值经占位符注入，避免与常量双份字面量）。 */
     private static final String[] TEMPLATE_LINES = {
-        "// KuroAdapter-Pure 配置文件（JSONC：支持行注释、块注释与行尾逗号；VS Code 原生识别 .jsonc）",
+        "// PureJE 配置文件（JSONC：支持行注释、块注释与行尾逗号；VS Code 原生识别 .jsonc）",
         "// 字段权威参考：docs/modules/core-config.md（与代码不一致时以代码为准）",
         "// 可热更字段：channels、admins、forward、status、display、commands 与 whitelist（/kurobridge reload），其余字段改后需重启。",
         "{",

@@ -12,7 +12,7 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 
 /**
- * 已知收帧 type = hello / ping / chat / command / query（对齐 KuroProtocol WS_INBOUND_TYPES）。
+ * 已知收帧 type = hello / ping / chat / command / query（对齐 Protocol WS_INBOUND_TYPES）。
  * 每个解析方法做完整第二段校验（请求帧 id 必填 / 事件帧严格 header + body 字段约束），
  * 失败抛 FrameValidationException。
  */

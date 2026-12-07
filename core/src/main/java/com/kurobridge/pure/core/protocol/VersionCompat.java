@@ -5,7 +5,7 @@ import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/** 协议版本兼容判定（对齐 KuroProtocol src/meta.ts 的 isProtocolVersionCompatible）。 */
+/** 协议版本兼容判定（对齐 Protocol src/meta.ts 的 isProtocolVersionCompatible）。 */
 public final class VersionCompat {
 
     private static final Pattern VERSION_PATTERN = Pattern.compile("^(\\d+)\\.(\\d+)\\.(\\d+)$");

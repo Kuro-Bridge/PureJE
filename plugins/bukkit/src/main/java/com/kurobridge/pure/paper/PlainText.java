@@ -1,4 +1,4 @@
-// Component → 纯文本的跨 Adventure 版本兼容链（对齐主仓 PlainText，ADR-038）
+// Component → 纯文本的跨 Adventure 版本兼容链（对齐 Omni PlainText）
 package com.kurobridge.pure.paper;
 
 import java.util.function.Function;
@@ -11,7 +11,7 @@ import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
  * <p>序列化器在 Adventure 线上换代过一次：{@code PlainTextComponentSerializer}（4.15+，
  * Paper 1.20.6+ 捆绑；5.x 唯一存留）取代 {@code PlainComponentSerializer}（4.x pre-4.15，
  * 5.x 已删除）。静态初始化互不拖累的隔离持有者 + 首用解析缓存，任一版本缺失只会烧掉
- * 自己的 holder，不会把整类标记失败（主仓 Paper 26.3 上 PlainComponentSerializer 被删
+ * 自己的 holder，不会把整类标记失败（Paper 26.3 上 PlainComponentSerializer 被删
  * 导致聊天/死亡消息全崩的事故即由此而来）。
  *
  * <p>解析顺序：现代（对 1.21.4 paper-api 编译，1.20.6+ 服务器命中）→ 旧（{@link LegacyPlain}

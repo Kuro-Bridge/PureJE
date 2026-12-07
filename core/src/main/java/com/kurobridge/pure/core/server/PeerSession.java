@@ -53,8 +53,8 @@ public final class PeerSession {
     private final SessionContext context;
     private final IdleTracker idleTracker;
     private TimeoutScheduler.Cancellable helloTimer;
-    // volatile：游戏侧 fan-out（Bukkit 主线程/异步聊天线程）经 send()/established() 跨线程读；
-    // 其余状态仍 WS 线程独占（见 docs/history/PAPER-WIRING-2026-09-18.md §1.1 逐字段分析）
+    // volatile：游戏侧 fan-out（平台主线程/异步聊天线程）经 send()/established() 跨线程读；
+    // 其余状态仍 WS 线程独占
     private volatile State state = State.AWAITING_HELLO;
     private String peerId;
     private volatile Set<String> negotiatedCapabilities = Collections.emptySet();

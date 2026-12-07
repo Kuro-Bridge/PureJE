@@ -33,7 +33,7 @@ import net.neoforged.neoforge.server.permission.nodes.PermissionTypes;
 import org.slf4j.LoggerFactory;
 
 /**
- * KuroAdapter-Pure NeoForge 入口（档位 1：MC 1.21.1 ~ 1.21.11 通用包）。
+ * PureJE NeoForge 入口（档位 1：MC 1.21.1 ~ 1.21.11 通用包）。
  *
  * <p>复用 {@link ModBridge} 与 {@code :core}，事件与命令行为完全对齐插件端与 Fabric 端。
  */

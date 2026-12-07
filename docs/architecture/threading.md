@@ -17,17 +17,18 @@ Java-WebSocket 的读写回调(selector/worker 线程)串行触达同一连接�
 | 实现 | 用途 | 行为 |
 | :--- | :--- | :--- |
 | `DirectBusinessScheduler` | `:core` 缺省(测试友好) | 调用线程直执行,无排队无切线程 |
-| `BukkitBusinessScheduler`(`:paper`) | 生产 | `Bukkit.getScheduler().runTask` 投递主线程 |
+| `BukkitBusinessScheduler`(`:plugins:bukkit`) | 生产 | `Bukkit.getScheduler().runTask` / Folia 区域调度投递主线程 |
+| `BungeeBusinessScheduler` / `VelocityBusinessScheduler` / `ModBridge` | 生产 | 各平台适配器调度位 |
 
 **关停窗口语义**(`BukkitBusinessScheduler`):插件已 disable 时调度必抛 `IllegalPluginAccessException`,实现为 warn + 丢弃——此时 `onDisable` 已先行对对端 close 1001,等待 command 回执的对端由其自身 10s 超时兜底(peer-guide §5.1),服务端无悬挂义务。
 
-**command 的异步结果**:`onCommand` 返回 `CompletableFuture<CommandResultBody>`,完成时经 `whenComplete` 回写 `command_result`——回调线程即 future 完成线程(`:paper` 保证在主线程完成,见 [paper-commands.md](../modules/paper-commands.md))。
+**command 的异步结果**:`onCommand` 返回 `CompletableFuture<CommandResultBody>`,完成时经 `whenComplete` 回写 `command_result`——回调线程即 future 完成线程(`:plugins:bukkit` 保证在主线程完成,见 [paper-commands.md](../modules/paper-commands.md))。
 
 ## 定时器线程(`TimeoutScheduler`)
 
 hello 超时与空闲检测共用一个定时器注入位:
 
-- 生产实现 `ExecutorTimeoutScheduler`:单线程 `ScheduledExecutorService`,线程 **daemon**、名 `kurobridge-pure-timer`(不阻止 JVM 退出);实现 `AutoCloseable`,`close()` = `shutdownNow()`(`:paper` 在 `onDisable` 调用)。
+- 生产实现 `ExecutorTimeoutScheduler`:单线程 `ScheduledExecutorService`,线程 **daemon**、名 `kurobridge-pure-timer`(不阻止 JVM 退出);实现 `AutoCloseable`,`close()` = `shutdownNow()`(在平台关闭钩子调用)。
 - 测试用手动推进的假调度器,确定性断言超时行为。
 - `IdleTracker` 线程安全:WS 线程(入帧重置)与定时器线程(触发回调)共触,句柄持于 `AtomicReference`(重挂式:每次入帧 cancel + re-schedule)。
 

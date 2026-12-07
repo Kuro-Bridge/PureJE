@@ -6,11 +6,9 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * status 快照在线数口径：Paper 的 {@code PlayerQuitEvent} 触发时退出者尚未移出
- * {@code Bukkit.getOnlinePlayers()} 列表（SMOKE-2026-09-18-2 §6-3 真机实证：leave 后
- * onlinePlayers:1 实际 0），quit 路径须按 UUID 剔除退出者后计数；退出者已不在列表
- * （被先行移除/未来语义变化）则不重复剔除——双向稳健。裁决见
- * docs/history/GAPS-2026-09-19.md §2.1。
+ * status 快照在线数口径：Bukkit 的 {@code PlayerQuitEvent} 触发时退出者尚未移出
+ * {@code Bukkit.getOnlinePlayers()} 列表，quit 路径须按 UUID 剔除退出者后计数；退出者已不在列表
+ * （被先行移除/平台语义差异）则不重复剔除——双向稳健。
  */
 public final class StatusCounts {
 

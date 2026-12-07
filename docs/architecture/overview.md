@@ -1,6 +1,6 @@
 # 架构总览
 
-KuroBridge Pure（KuroBridge 纯净线，仓库名 KuroAdapter-Pure）是**纯 Java 实现的 `kurobridge-ws` WS 服务端**——零 Node、零子进程、零 IPC、零嵌入式胶水。生态位置与双线选型见根 [README](../../README.md)；工程红线（零胶水、依赖白名单、`:core` 零平台 API、适配层不做协议）见 [AGENTS.md](../../AGENTS.md)，本文不重复。
+PureJE 是**纯 Java 实现的 `kurobridge-ws` WS 服务端**——零 Node、零子进程、零 IPC、零嵌入式胶水。生态位置与双线选型见根 [README](../../README.md)；工程约束（零胶水、依赖白名单、`:core` 零平台 API、适配层不做协议）见 [AGENTS.md](../../AGENTS.md)，本文不重复。
 
 ## 模块划分
 
@@ -19,7 +19,7 @@ mods/neoforge/*    com.kurobridge.pure.mod.*     NeoForge 模组端（独立 Com
   - `server` — WS/WSS 服务端、TLS 上下文工厂、帧上限与库级心跳、每连接状态机、长输出分段器、调度与超时抽象（[core-server.md](../modules/core-server.md) / [session.md](../protocol/session.md) / [threading.md](threading.md)）；
   - `business` — 配置模型与 JSONC 解析、热重载报告、统一生命周期协调器 `BridgeRuntime`、业务中继 `BridgeRelay`、绑定存储、转发规则 `ForwardRules`、分级命令权限 `AdminTable`、消息格式化 `MessageFormatter`、白名单服务 `WhitelistService`、TPS 告警监控 `TpsAlertMonitor`（[core-config.md](../modules/core-config.md)）。
 
-## 与全量线（KuroAdapter）的差异
+## 与全量线（Omni）的差异
 
 | 维度 | 全量线 | 本仓（纯净线） |
 | :--- | :--- | :--- |
@@ -29,7 +29,7 @@ mods/neoforge/*    com.kurobridge.pure.mod.*     NeoForge 模组端（独立 Com
 | 配置 | 含 `runtime` / `embedded` 段 | 去掉两段，其余形状对齐并扩展转发/展示/权限/TLS 段（[core-config.md](../modules/core-config.md)） |
 | 嵌入式 | 可内置协议端 | 无——外部对端主动连入 |
 
-保留不变：Gradle 多模块形态、工具链（Java 25）、Spotless（palantir）、shadow fat JAR 产物。universal 基线（对齐主仓 ADR-038）：`:core`/`:plugins:bukkit` main 源集 `--release 8` + 经典 `plugin.yml`，单 jar 兼容 Paper 1.12.2 ~ 26.3。
+保留不变：Gradle 多模块形态、工具链（Java 25）、Spotless（palantir）、shadow fat JAR 产物。universal 基线：`:core` / `:plugins:bukkit` / `:plugins:bungee` 的 main 源集使用 `--release 8` + 经典 `plugin.yml`，单 jar 兼容老服至新版服务端。
 
 ## 业务核心组件
 
@@ -38,7 +38,7 @@ mods/neoforge/*    com.kurobridge.pure.mod.*     NeoForge 模组端（独立 Com
 | 组件 | 职责 | 现状说明 |
 | :--- | :--- | :--- |
 | `BridgeRuntime` | 通用插件生命周期协调器（启停 / reload / 周期 status / TPS 告警） | Bukkit / Bungee / Velocity / Mod 统一复用，失败自动回收资源 |
-| `BridgeRelay` | 实现 `BusinessHooks`，负责双向事件 fan-out、命令分级鉴权与白名单路由 | 替代早期 Paper 专用 `PaperRelay`，平台无关 |
+| `BridgeRelay` | 实现 `BusinessHooks`，负责双向事件 fan-out、命令分级鉴权与白名单路由 | 平台无关，所有适配端共用 |
 | `ConfigBindingStore` | `BindingStore` 配置驱动实现（SSOT = `channels`） | `replace` 变化即触发 `bindings_updated` 广播 |
 | `ForwardRules` | 双向开关、12 事件开关、踢出退服去重、关键词与正则过滤 | 已配置化并支持热重载 |
 | `AdminTable` | 全局黑名单、普通群友白名单、权限组与频道管理员规则判定 | 支持前缀 / 通配 `*` / `regex:`，可热重载 |

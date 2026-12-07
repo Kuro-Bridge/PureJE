@@ -1,4 +1,4 @@
-// KuroProtocol 金样本门禁：两仓一致性——SHA256SUMS 内容级 pin + schema 语义逐帧消费 + 握手行为断言（PIN 见 fixtures/PIN.md）
+// Protocol 金样本门禁：两仓一致性——SHA256SUMS 内容级 pin + schema 语义逐帧消费 + 握手行为断言（PIN 见 fixtures/PIN.md）
 package com.kurobridge.pure.core.fixtures;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
@@ -39,7 +39,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestFactory;
 
 /**
- * 金样本一致性门禁（夹具语义见 KuroProtocol docs/fixtures.md）：
+ * 金样本一致性门禁（夹具语义见 Protocol docs/fixtures.md）：
  * 内容级 pin——SHA256SUMS 逐文件哈希 + 清单/目录集合一致 + 版本↔目录推导（本类三件套）；
  * schema=accept → 每帧按 dir 方向 wire 骨架 + 具体帧型校验必须通过；
  * schema=reject+stage=wire → wire 骨架必须拒绝；reject+stage=dispatch → 骨架过、方向校验必拒；

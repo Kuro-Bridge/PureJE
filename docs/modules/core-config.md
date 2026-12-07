@@ -1,6 +1,6 @@
 # 配置体系
 
-配置文件为 **JSONC**：`plugins/KuroBridgePure/config.jsonc`（JSON 超集，支持行注释、块注释与行尾逗号，VS Code 原生识别；对齐主仓 ADR-040，解析机关为 Jackson `JsonReadFeature`，非自写剥离器）。插件数据目录名即插件名；无 YAML 配置。旧版 `config.json` 仅回退读取（JSONC 解析器天然兼容），不迁移不重命名；`config.jsonc` 优先，两者皆缺才生成。逻辑位于 `:core` 的 `com.kurobridge.pure.core.business` 包（纯 Java，零平台 API）：`PureConfig`（形状）、`ConfigLoader`（解析）、`ConfigBootstrap`（首启注释模板 + 路径解析 + token 门禁）、`ConfigBindingStore`（绑定存储）、`ConfigReloadReport`（热重载对比）。
+配置文件为 **JSONC**：`plugins/KuroBridgePure/config.jsonc`（JSON 超集，支持行注释、块注释与行尾逗号，VS Code 原生识别；解析机关为 Jackson `JsonReadFeature`，非自写剥离器）。插件数据目录名即插件名；无 YAML 配置。旧版 `config.json` 仅回退读取（JSONC 解析器天然兼容），不迁移不重命名；`config.jsonc` 优先，两者皆缺才生成。逻辑位于 `:core` 的 `com.kurobridge.pure.core.business` 包（纯 Java，零平台 API）：`PureConfig`（形状）、`ConfigLoader`（解析）、`ConfigBootstrap`（首启注释模板 + 路径解析 + token 门禁）、`ConfigBindingStore`（绑定存储）、`ConfigReloadReport`（热重载对比）。
 
 ## 文件形状与逐字段语义
 

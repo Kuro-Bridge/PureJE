@@ -32,7 +32,7 @@ tasks.shadowJar {
 
     manifest {
         attributes(
-            "Implementation-Title" to "KuroAdapter-Pure-Plugins",
+            "Implementation-Title" to "PureJE-Plugins",
             "Implementation-Version" to project.version,
         )
     }

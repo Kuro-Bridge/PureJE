@@ -26,7 +26,7 @@ import net.minecraft.server.permissions.Permissions;
 import org.slf4j.LoggerFactory;
 
 /**
- * KuroAdapter-Pure Fabric 入口（档位 2：MC 26.1+ 原生 Mojmap 通用包）。
+ * PureJE Fabric 入口（档位 2：MC 26.1+ 原生 Mojmap 通用包）。
  *
  * <p>复用 {@link ModBridge} 与 {@code :core}，事件语义与档位 1 及插件端完全对齐。
  */
