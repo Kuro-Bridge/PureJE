@@ -7,7 +7,7 @@ javaWebsocket = "1.6.0"
 junitBom = "5.11.0"
 log4jCore = "2.25.1"
 paperApi = "1.21.4-R0.1-SNAPSHOT"
-velocityApi = "3.4.0-SNAPSHOT"
+velocityApi = "4.3.2-SNAPSHOT"
 
 [libraries]
 bungeecord-api = { module = "net.md-5:bungeecord-api", version.ref = "bungeecordApi" }
