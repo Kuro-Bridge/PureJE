@@ -6,7 +6,7 @@ jacksonDatabind = "2.22.2"
 javaWebsocket = "1.6.0"
 junitBom = "5.11.0"
 log4jCore = "2.25.1"
-paperApi = "1.21.4-R0.1-SNAPSHOT"
+paperApi = "26.3.build.273-stable"
 velocityApi = "3.4.0-SNAPSHOT"
 
 [libraries]
