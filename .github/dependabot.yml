@@ -14,6 +14,14 @@ updates:
           - "patch"
     labels:
       - "chore"
+    ignore:
+      # 目标服务端 API 基线锁定，忽略跨大版本/破坏性升级。
+      - dependency-name: "io.papermc.paper:paper-api"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "com.velocitypowered:velocity-api"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "net.md-5:bungeecord-api"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
 
   - package-ecosystem: "gradle"
     directory: "/mods"
