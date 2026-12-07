@@ -27,7 +27,7 @@ dependencies {
 
     bundle(project(":common"))
     bundle("com.kurobridge:core")
-    compileOnly("org.slf4j:slf4j-api:2.0.16")
+    compileOnly("org.slf4j:slf4j-api:2.0.20")
 }
 
 tasks.named<ProcessResources>("processResources") {

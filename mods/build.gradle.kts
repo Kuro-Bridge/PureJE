@@ -4,7 +4,7 @@
 plugins {
     java
     id("com.diffplug.spotless") version "7.0.2" apply false
-    id("com.gradleup.shadow") version "9.0.0" apply false
+    id("com.gradleup.shadow") version "9.6.1" apply false
     id("net.fabricmc.fabric-loom-remap") version "1.18.4" apply false
     id("net.fabricmc.fabric-loom") version "1.18.4" apply false
     id("net.neoforged.moddev") version "2.0.149" apply false
