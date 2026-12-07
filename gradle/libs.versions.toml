@@ -1,11 +1,11 @@
 # 依赖版本单一权威（版本目录去重）
 # 消 Java-WebSocket 在 :core implementation 与 :plugins:bukkit compileOnly 的双处手写 pin
 [versions]
-bungeecordApi = "1.20-R0.2"
-jacksonDatabind = "2.22.2"
+bungeecordApi = "1.21-R0.4"
+jacksonDatabind = "2.23.0"
 javaWebsocket = "1.6.0"
 junitBom = "5.11.0"
-log4jCore = "2.25.1"
+log4jCore = "2.26.1"
 paperApi = "1.21.4-R0.1-SNAPSHOT"
 velocityApi = "3.4.0-SNAPSHOT"
 
