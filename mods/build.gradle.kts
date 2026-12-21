@@ -7,7 +7,7 @@ plugins {
     id("com.gradleup.shadow") version "9.6.1" apply false
     id("net.fabricmc.fabric-loom-remap") version "1.18.4" apply false
     id("net.fabricmc.fabric-loom") version "1.18.4" apply false
-    id("net.neoforged.moddev") version "2.0.149" apply false
+    id("net.neoforged.moddev") version "2.0.151" apply false
 }
 
 allprojects {
